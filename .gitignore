@@ -13,3 +13,4 @@ node_modules/
 .DS_Store
 
 # Data (keep dir, ignore generated sessions is optional)
+.pytest_cache/

@@ -1,6 +1,10 @@
 """Engine-level tests for the web PD app (no HTTP layer needed)."""
 
-from backend.engine.config import SimulationConfig
+import pytest
+
+pytest.importorskip("pydantic", reason="requires the 'web' extra")
+
+from backend.engine.config import SimulationConfig  # noqa: E402
 from backend.engine.model import GameSession
 from backend.environment import Action, PayoffMatrix, PrisonersDilemmaEnvironment
 
