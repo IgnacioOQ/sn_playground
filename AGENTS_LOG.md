@@ -2,6 +2,44 @@
 
 ## Intervention History
 
+### Monorepo refactor: shared `snp_core` + `projects/`
+**Date:** 2026-09-06
+**AI Assistant:** Claude Code (Sonnet 5)
+**Summary:** Folded the standalone `uncertainty_cooperation` repo into
+`sn_playground` and extracted a shared, harness-agnostic core.
+
+- **New `snp_core/` package** (installable via `pyproject.toml`, extras
+  `web` / `deep` / `notebooks` / `dev`):
+  - `protocols.py` — `Action`, `Observation`, `Transition`, and the
+    `Agent` / `MatrixGame` structural interfaces.
+  - `games/` — generic `MatrixGame` + `prisoners_dilemma` / `stag_hunt` /
+    `hawk_dove` presets + registry; verbatim `StagHuntGame` and
+    `BanditEnvironment` for notebook compatibility; `sequential/PollutedRiverEnv`.
+  - `agents/` — `fixed.py` (protocol-compliant TitForTat/AlwaysCoop/AlwaysDefect/
+    Random on a new `observe(Transition)` interface), `bandit.py` (UCB, decaying
+    ε-greedy, contextual bandit — native interface), `deep/` (Ensemble/DQN/
+    regressors, torch-guarded).
+  - `logging/episode.py` — shared JSON episode logger (generalised from the web
+    app's `backend/logging.py`; same on-disk schema).
+- **`projects/web_pd/`** — the FastAPI backend + React frontend, moved and
+  rewired to import from `snp_core`. API contract unchanged. `backend/agents.py`
+  and `backend/environment.py` are now thin adapters; `GameSession` builds a
+  `Transition` and calls `agent.observe(...)`.
+- **`projects/ucb_cooperation/`** — the four research strands (notebooks + `notes/`).
+  Import cells rewired `src.* → snp_core.*`; `sys.path` shims removed;
+  kernelspec normalised to `python3`.
+- **Tests:** old `tests/test_*.py` replaced by `tests/core/` (60 passed, 1
+  skipped without torch) and `tests/projects/web_pd/` (engine + HTTP, 13 passed
+  with `[web,dev]`).
+- **Docs:** root `README.md`, `HOUSEKEEPING.md` (monorepo-aware, merged from
+  both repos), and `projects/ucb_cooperation/README.md` rewritten.
+- **Housekeeping:** `__pycache__` purged from the git index; `.gitignore`
+  rewritten; `requirements*.txt` / `setup.sh` superseded by `pyproject.toml`.
+- **Follow-up:** learning-agent-vs-human in `web_pd` needs per-session agent
+  state persistence — not built here.
+
+---
+
 ### Housekeeping Report
 **Date:** 2026-01-20
 **AI Assistant:** Antigravity
