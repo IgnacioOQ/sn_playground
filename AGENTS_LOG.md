@@ -2,6 +2,15 @@
 
 ## Intervention History
 
+### Docs: social media & research resources list
+**Date:** 2026-09-28
+**AI Assistant:** Claude Code (Opus 5.5)
+**Summary:** Added `AI_AGENTS/SOCIAL_MEDIA_RESOURCES.md`, a described list of
+resources for social media data collection (4CAT) and literature search (dblp).
+Extended the same day after web research with minet, OSoMe, the Bluesky API,
+the platform research programs (Meta, TikTok, YouTube, Reddit), SNAP,
+OpenAlex and Semantic Scholar.
+
 ### Monorepo refactor: shared `snp_core` + `projects/`
 **Date:** 2026-09-06
 **AI Assistant:** Claude Code (Sonnet 5)
