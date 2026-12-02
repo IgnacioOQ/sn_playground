@@ -2,6 +2,15 @@
 
 ## Intervention History
 
+### Python course: games on a grid in notebook 8
+**Date:** 2026-12-02
+**AI Assistant:** Claude Code (Opus 5.5)
+**Summary:** Edited `python_course/8_Grid_Models_with_Classes__Contagion_and_Social_Norms.ipynb`.
+- Removed the empathy toy model.
+- Added Stag Hunt and Prisoner's Dilemma on a grid, played by regular bandits.
+- Moved the game theory text from section 3 to section 2.2, and removed section 3.
+- Left the contagion code unchanged.
+
 ### Docs: social media & research resources list
 **Date:** 2026-09-28
 **AI Assistant:** Claude Code (Opus 5.5)
