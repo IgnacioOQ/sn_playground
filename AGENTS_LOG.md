@@ -2,6 +2,28 @@
 
 ## Intervention History
 
+### Python course: review notebook for week 9
+**Date:** 2026-12-09
+**AI Assistant:** Claude Code (Opus 5.5)
+**Summary:** Added `python_course/lectures/09_review_and_exam_preparation.ipynb` for the review session on 2026-12-10.
+- Reviews sessions 1–8 with "predict the output" blocks; answers are hidden and can be checked by running them.
+- Covers the common structure of the grid models: neighborhoods, wrap-around, copies and synchronous updates.
+- Adds two new models: SIS contagion (a subclass of the session 8 `Agent`) and conventions on a grid as a social norms model, each with a pseudo-code exercise. The conventions model explores its parameter space twice, as in session 6: with nested for loops over chosen values, and by random sampling into a `parameter_space` dictionary.
+- Ends with a practice exam in the mock-exam format: 12 multiple-choice questions and 2 pseudo-code exercises.
+- No UCB or softmax bandits (too advanced for the course).
+- Every stated answer was checked by running it when the notebook was built. The notebook runs top to bottom without errors (nbclient, about 13 s) and is saved without outputs.
+
+### Python course: organized the material
+**Date:** 2026-12-09
+**AI Assistant:** Claude Code (Opus 5.5)
+**Summary:** Moved the Drive exports for `python_course/` into a layout by type.
+- `syllabus/`, `lectures/` (NN_topic), `tutorials/` (tutorial_NN), `exams/`, `extras/`, `archive/`.
+- The newer Drive copy of lecture 8 is now the current one. The 2026-12-02 version moved to `archive/` (`git mv`).
+- `bibliography/` stays local and gitignored because it holds copyrighted PDFs. `readings.md` lists the references instead.
+- Added `python_course/README.md` with a table mapping syllabus weeks to notebooks, and a Courses section to the root README.
+- Deleted the two zips after checking that all their files were extracted. Added `*.zip` to `.gitignore`.
+- Notebook contents were not changed.
+
 ### Python course: games on a grid in notebook 8
 **Date:** 2026-12-02
 **AI Assistant:** Claude Code (Opus 5.5)

@@ -66,6 +66,15 @@ never from each other.
 | [`web_pd`](projects/web_pd/) | Human plays iterated PD against a scripted agent; sessions logged to `data/sessions/` | `cd projects/web_pd && uvicorn backend.api.main:app --reload` + `cd frontend && npm run dev` |
 | [`ucb_cooperation`](projects/ucb_cooperation/) | Four notebook strands on uncertainty-driven cooperation (UCB vs ε-greedy/softmax) | `pip install -e ".[deep,notebooks]"` then `jupyter lab projects/ucb_cooperation` |
 
+## Courses
+
+Teaching material, separate from `snp_core` and the projects:
+
+| Folder | What it is |
+|---|---|
+| [`python_course`](python_course/) | *Computational Methods in Philosophy, Introduction to Python* (MCMP, Winter 2026/27): lecture, tutorial and exam notebooks for Colab, with a week-by-week guide in its README |
+| `sn_course/` | Social-norms course material (Formal Models of Social Norms, Digital Social Norms), still as zipped Drive exports: not organized yet and not tracked |
+
 ## Adding a project
 
 1. `projects/<name>/` with its own `README.md`.
